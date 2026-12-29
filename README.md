@@ -124,13 +124,15 @@
 
 ## 从源码构建 / 测试 / 打包
 
-需要 .NET SDK 8。
+# 需要 .NET SDK 8。
 
 ```bash
 dotnet build AIGameChat.sln
 dotnet test tests/AIGameChat.Core.Tests/AIGameChat.Core.Tests.csproj
 powershell -ExecutionPolicy Bypass -File scripts\publish.ps1
 ```
+
+> 完整解决方案还包含两条游戏内插件路线，需要额外引用才能编译：`AIGameChat.BepInEx` 需把 `src/AIGameChat.BepInEx/game.local.props.example` 复制为 `game.local.props` 并填目标游戏的 Managed 目录；`AIGameChat.Il2Cpp` 需自备 BepInEx 6 (IL2CPP) core 与 interop 引用（见 csproj 的 `BepInEx6CoreDir` / `Il2CppInteropDir`）。**只构建启动器 + 覆盖层**时直接 `dotnet build src/AIGameChat.Overlay/AIGameChat.Overlay.csproj` 即可（发布脚本也只依赖它）。
 
 打包输出到 `publish/AIGameChat-Overlay-win-x64/`（win-x64 自包含，解压即用）；加 `-FrameworkDependent` 输出小体积版。脚本会复制 README / LICENSE / 示例配置，剥离调试符号（PDB 内含本机源码路径），并做**泄漏自检**（发布目录里出现真实配置文件或 PDB 即中止）。
 
