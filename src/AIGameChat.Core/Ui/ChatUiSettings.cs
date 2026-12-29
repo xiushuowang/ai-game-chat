@@ -37,7 +37,7 @@ namespace AIGameChat.Core
 
     /// <summary>
     /// AI 设置页的数据模型（纯数据 + 取值约束，不依赖任何 UI 框架）。
-    /// 对应 NTR 设置页清单做了本项目适配：三开关 + 预设 + 地址/模型/密钥 + 温度/Token/超时 +
+    /// 设置页的数据模型：开关组 + 接口预设 + 地址/模型/密钥 + 温度/Token/超时 +
     /// 回复篇幅 + 主题色（默认透明）+ 呼出键。
     /// </summary>
     public sealed class ChatUiSettings

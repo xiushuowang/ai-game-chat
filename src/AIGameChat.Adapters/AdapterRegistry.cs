@@ -16,7 +16,7 @@ namespace AIGameChat.Adapters
     }
 
     /// <summary>
-    /// 7 个游戏的统一入口（命令行 / 外部悬浮窗 / 将来游戏内窗口共用）。
+    /// 统一的适配器注册表（命令行 / 覆盖层 / 游戏内插件共用）。
     /// 加新游戏只需在这里登记一行。
     /// </summary>
     public static class AdapterRegistry

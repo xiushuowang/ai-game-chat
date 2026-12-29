@@ -8,7 +8,7 @@ namespace AIGameChat.Overlay
     /// AI 游戏启动器（默认：无参数） + 命令行直连覆盖层（带 --game）。
     /// 默认启动：打开启动器主界面（游戏库封面墙 / 拖拽导入 / 自动识别 / 一键启动 / 按游戏隔离设置）。
     /// 命令行（调试/脚本用，绕过启动器）：
-    ///   --game &lt;key&gt;      适配器 key（wolf / hikikomori / ...）
+    ///   --game &lt;key&gt;      适配器 key（见 AdapterRegistry）
     ///   --path &lt;path&gt;    适配器路径（游戏目录 / 存档）
     ///   --window &lt;title&gt;  游戏窗口标题包含的字符串（可选）
     ///   --settings        启动后直接打开 AI 设置页

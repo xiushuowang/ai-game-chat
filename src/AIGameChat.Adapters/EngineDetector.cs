@@ -215,7 +215,7 @@ namespace AIGameChat.Adapters
             {
                 info.Engine = "Unreal Engine";
                 string launch = PickExisting(info.LaunchExe, shipping) ?? shipping ?? PickExe(root);
-                // 工程名：从 Xxx-Win64-Shipping.exe 取（GalHome / ThreeGals …）
+                // 工程名：从 Xxx-Win64-Shipping.exe 取
                 string project = "";
                 if (shipping != null)
                 {
@@ -226,7 +226,7 @@ namespace AIGameChat.Adapters
                 }
                 if (!string.IsNullOrEmpty(project))
                 {
-                    // 工程根目录下如果有同名启动器（如 ThreeGals.exe），优先用它启动（更稳）
+                    // 工程根目录下如果有与工程名同名的启动器，优先用它启动（更稳）
                     string rootLauncher = Path.Combine(root, project + ".exe");
                     if (info.LaunchExe == null && File.Exists(rootLauncher)) launch = rootLauncher;
                 }
