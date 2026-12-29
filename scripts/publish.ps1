@@ -11,10 +11,14 @@ $out = Join-Path $root 'publish\AIGameChat-Overlay-win-x64'
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 
-$dotnetArgs = @('publish', $proj, '-c', 'Release', '-r', 'win-x64', '-o', $out, '-nologo')
+$dotnetArgs = @('publish', $proj, '-c', 'Release', '-r', 'win-x64', '-o', $out, '-nologo', '-p:DebugType=None', '-p:DebugSymbols=false')
 if ($FrameworkDependent) { $dotnetArgs += @('--self-contained', 'false') } else { $dotnetArgs += @('--self-contained', 'true') }
 & dotnet @dotnetArgs
 if ($LASTEXITCODE -ne 0) { throw 'dotnet publish 失败' }
+
+# 不随附调试符号：PDB 内含本机源码绝对路径（用户名/目录），属于个人信息，不进入发布包
+$pdbs = Get-ChildItem $out -Recurse -Filter '*.pdb' -ErrorAction SilentlyContinue
+if ($pdbs) { $pdbs | Remove-Item -Force }
 
 Copy-Item (Join-Path $root 'README.md') (Join-Path $out 'README.md') -Force
 if (Test-Path (Join-Path $root 'LICENSE')) { Copy-Item (Join-Path $root 'LICENSE') (Join-Path $out 'LICENSE') -Force }
@@ -29,5 +33,7 @@ $leak = Get-ChildItem $out -Recurse -Filter 'overlay.config.json' -ErrorAction S
 if ($leak) { throw "发布目录出现 overlay.config.json（可能含密钥），已中止：$($leak.FullName)" }
 $leakData = Get-ChildItem $out -Recurse -Filter 'config.json' -ErrorAction SilentlyContinue
 if ($leakData) { throw "发布目录出现 config.json（可能含密钥），已中止：$($leakData.FullName)" }
+$leakPdb = Get-ChildItem $out -Recurse -Filter '*.pdb' -ErrorAction SilentlyContinue
+if ($leakPdb) { throw "发布目录出现 PDB（内含本机路径），已中止：$($leakPdb.FullName)" }
 
 Write-Host "发布完成：$out" -ForegroundColor Green

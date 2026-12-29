@@ -6,7 +6,7 @@
 
 > 通用 · 可插拔 · 零注入 · BYOK（自己的 API Key，支持 OpenAI 兼容端点与本地模型） · MIT 开源
 >
-> 仅面向技术研究：仓库不含任何受版权保护的素材、文案、角色设定或美术；密钥只存在本机配置文件里。**样本量有限，接入新游戏可能需要补适配**，详见下方「适配说明与样本量」。
+> 仅面向技术研究：仓库不含任何受版权保护的素材、文案、角色设定或美术；密钥只存在本机配置文件里。**样本量有限，接入新游戏可能需要补适配**，详见下方「适配说明与免责声明」。
 
 ---
 
@@ -132,7 +132,7 @@ dotnet test tests/AIGameChat.Core.Tests/AIGameChat.Core.Tests.csproj
 powershell -ExecutionPolicy Bypass -File scripts\publish.ps1
 ```
 
-打包输出到 `publish/AIGameChat-Overlay-win-x64/`（win-x64 自包含，解压即用）；加 `-FrameworkDependent` 输出小体积版。脚本会复制 README / LICENSE / 示例配置，并做**密钥泄漏自检**（发布目录里出现真实配置文件即中止）。
+打包输出到 `publish/AIGameChat-Overlay-win-x64/`（win-x64 自包含，解压即用）；加 `-FrameworkDependent` 输出小体积版。脚本会复制 README / LICENSE / 示例配置，剥离调试符号（PDB 内含本机源码路径），并做**泄漏自检**（发布目录里出现真实配置文件或 PDB 即中止）。
 
 ## 配置与数据（`data/`，exe 同目录）
 
