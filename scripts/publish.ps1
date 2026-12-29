@@ -17,6 +17,7 @@ if ($FrameworkDependent) { $dotnetArgs += @('--self-contained', 'false') } else 
 if ($LASTEXITCODE -ne 0) { throw 'dotnet publish 失败' }
 
 Copy-Item (Join-Path $root 'README.md') (Join-Path $out 'README.md') -Force
+if (Test-Path (Join-Path $root 'LICENSE')) { Copy-Item (Join-Path $root 'LICENSE') (Join-Path $out 'LICENSE') -Force }
 
 # 示例配置（不含密钥）；真实 overlay.config.json 绝不进入发布包
 $exampleSrc = [System.IO.Path]::Combine($scriptsDir, 'overlay.config.example.json')
