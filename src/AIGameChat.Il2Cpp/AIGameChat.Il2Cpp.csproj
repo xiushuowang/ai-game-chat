@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>AIGameChat.Il2Cpp</AssemblyName>
+    <RootNamespace>AIGameChat.Il2Cpp</RootNamespace>
+    <!-- 插件运行时由游戏目录里的 BepInEx/core 提供，不复制这些引用 DLL 到输出 -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- 引用目录（可用 -p:... 覆盖；默认指向本地 .staging，见 README） -->
+    <BepInEx6CoreDir Condition="'$(BepInEx6CoreDir)' == ''">..\..\.staging\bepinex6_be794\BepInEx\core</BepInEx6CoreDir>
+    <Il2CppInteropDir Condition="'$(Il2CppInteropDir)' == ''">..\..\.staging\il2cpp-interop</Il2CppInteropDir>
+  </PropertyGroup>
+
+  <Target Name="CheckIl2CppRefs" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(BepInEx6CoreDir)\BepInEx.Core.dll')" Text="缺少 BepInEx 6 引用（$(BepInEx6CoreDir)）。把 BepInEx 6 (Unity IL2CPP) 的 BepInEx/core 拷进去，或用 -p:BepInEx6CoreDir=... 指定。" />
+    <Error Condition="!Exists('$(Il2CppInteropDir)\UnityEngine.CoreModule.dll')" Text="缺少 IL2CPP interop 引用（$(Il2CppInteropDir)）。先在目标游戏里让 BepInEx 6 跑一次生成 interop，再把 UnityEngine*.dll / Il2Cpp*.dll 拷进去，或用 -p:Il2CppInteropDir=... 指定。" />
+  </Target>
+
+  <ItemGroup>
+    <!-- BepInEx 6 核心引用（游戏 BepInEx/core 里已有，编译期引用即可，不复制） -->
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(BepInEx6CoreDir)\BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Preloader.Core">
+      <HintPath>$(BepInEx6CoreDir)\BepInEx.Preloader.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(BepInEx6CoreDir)\BepInEx.Unity.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.Common">
+      <HintPath>$(BepInEx6CoreDir)\BepInEx.Unity.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(BepInEx6CoreDir)\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity interop 程序集（由 BepInEx 首次启动时从游戏生成，这里从暂存副本引用；仅编译期用，不复制） -->
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(Il2CppInteropDir)\Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppSystem">
+      <HintPath>$(Il2CppInteropDir)\Il2CppSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppSystem.Core">
+      <HintPath>$(Il2CppInteropDir)\Il2CppSystem.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(Il2CppInteropDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(Il2CppInteropDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(Il2CppInteropDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(Il2CppInteropDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AIGameChat.Core\AIGameChat.Core.csproj" />
+    <ProjectReference Include="..\AIGameChat.Adapters\AIGameChat.Adapters.csproj" />
+  </ItemGroup>
+
+</Project>

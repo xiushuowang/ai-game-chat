@@ -1,0 +1,10 @@
+<Project>
+  <!--
+    本地构建配置（此文件已在 .gitignore 中，不会提交）。
+    复制本文件为 game.local.props，填入目标游戏的 Managed 目录即可构建插件：
+      例如：D:\Games\SomeGame\SomeGame_Data\Managed
+  -->
+  <PropertyGroup>
+    <GameManagedDir>D:\path\to\Game\Game_Data\Managed</GameManagedDir>
+  </PropertyGroup>
+</Project>

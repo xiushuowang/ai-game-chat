@@ -1,0 +1,9 @@
+{
+  "Enabled": false,
+  "Hotkey": "F9",
+  "ThemeColor": "",
+  "Preset": "deepseek",
+  "BaseUrl": "https://api.deepseek.com",
+  "Model": "deepseek-chat",
+  "ApiKey": ""
+}

@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 本地游戏路径（不入库）：复制 game.local.props.example 为 game.local.props 并填写 GameManagedDir -->
+  <Import Project="game.local.props" Condition="Exists('game.local.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <Target Name="CheckGameManagedDir" BeforeTargets="PrepareForBuild" Condition="'$(GameManagedDir)' == ''">
+    <Error Text="未设置 GameManagedDir：请把 src/AIGameChat.BepInEx/game.local.props.example 复制为 game.local.props 并填入目标游戏的 Managed 目录（或 -p:GameManagedDir=...）" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AIGameChat.Core\AIGameChat.Core.csproj" />
+    <ProjectReference Include="..\AIGameChat.Adapters\AIGameChat.Adapters.csproj" />
+  </ItemGroup>
+
+  <Target Name="RemoveNetStandardFacades" AfterTargets="ResolveReferences">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Filename)' == 'netstandard' or $([System.String]::Copy('%(ReferenceCopyLocalPaths.Filename)').StartsWith('System.'))" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

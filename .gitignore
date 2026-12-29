@@ -1,0 +1,38 @@
+# 构建产物
+bin/
+obj/
+*.user
+*.suo
+
+# IDE
+.vs/
+.idea/
+
+# 密钥与本地配置（严禁提交）
+game.local.props
+*.env
+.env
+secrets.*
+config.local.json
+*local_credentials*
+
+# 临时下载/暂存
+.staging/
+
+# 调试产物
+.tools/*.bmp
+.tools/*.png
+.tools/crash_out*.txt
+
+# 本地运行配置（含 API 密钥，严禁提交）
+overlay.config.json
+**/overlay.config.json
+
+# 发布产物 / 打包
+publish/
+*.zip
+
+# 开发临时工具与截图
+.tools/
+*.log
+*.bak
